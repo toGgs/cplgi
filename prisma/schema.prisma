@@ -1,0 +1,96 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Guru {
+  id        String   @id @default(cuid())
+  nama      String
+  nip       String?  @unique
+  jabatan   String
+  foto      String?
+  email     String?
+  telepon   String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Berita {
+  id        String   @id @default(cuid())
+  judul     String
+  slug      String   @unique
+  konten    String
+  gambar    String?
+  penulis   String
+  kategori  String
+  published Boolean  @default(false)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Galeri {
+  id          String   @id @default(cuid())
+  judul       String
+  deskripsi   String?
+  gambar      String
+  kategori    String
+  createdAt   DateTime @default(now())
+}
+
+model PPDB {
+  id              String   @id @default(cuid())
+  // Data Siswa
+  namaLengkap     String
+  tempatLahir     String
+  tanggalLahir    String
+  jenisKelamin    String
+  agama           String?
+  anakKe          Int?
+  jumlahSaudara   Int?
+  // Data Orang Tua
+  namaAyah        String
+  pekerjaanAyah   String?
+  namaIbu         String
+  pekerjaanIbu    String?
+  namaOrangTua    String   // Nama wali/kontak utama
+  teleponOrangTua String
+  email           String
+  alamat          String
+  // Data Administrasi
+  asalSekolah     String?
+  nomorIjazah     String?
+  fotoSiswa       String?
+  fotoKK          String?
+  fotoAktaLahir   String?
+  // System
+  tahunAjaran     String   // Format: "2025/2026"
+  gelombang       String   // "Gelombang 1" atau "Gelombang 2"
+  status          String   @default("pending")
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+}
+
+model Admin {
+  id        String   @id @default(cuid())
+  username  String   @unique
+  password  String
+  role      String   @default("admin")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model GelombangPPDB {
+  id              String   @id @default(cuid())
+  tahunAjaran     String   // Format: "2025/2026"
+  gelombang       String   // "Gelombang 1" atau "Gelombang 2"
+  tanggalMulai    String   // Format: "YYYY-MM-DD"
+  tanggalSelesai  String   // Format: "YYYY-MM-DD"
+  kuota           Int?     // Kuota pendaftar (opsional)
+  aktif           Boolean  @default(true)
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+}
